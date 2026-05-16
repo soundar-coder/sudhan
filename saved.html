@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>சேமித்த பில்கள்</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1 class="title">💾 சேமித்த பில்கள்</h1>
+
+    <div id="billContainer"></div>
+
+    <button class="btn red" onclick="clearBills()">அனைத்து பில்களையும் நீக்கு</button>
+    <button class="btn blue" onclick="window.location.href='index.html'">🔙 பின் செல்ல</button>
+</div>
+
+<script>
+function loadBills() {
+    let bills = JSON.parse(localStorage.getItem("savedBills")) || [];
+    let box = document.getElementById("billContainer");
+
+    if (bills.length === 0) {
+        box.innerHTML = "<p>பில் எதுவும் இல்லை</p>";
+        return;
+    }
+
+    bills.forEach((b, i) => {
+        box.innerHTML += `
+        <div class='card'>
+            <h3>👤 ${b.customer}</h3>
+            <p>🧾 மொத்தம்: ₹${b.total}</p>
+            <p>💰 கொடுத்தது: ₹${b.paid}</p>
+            <p>📌 பாக்கி: ₹${b.balance}</p>
+            <button class="btn red" onclick="deleteBill(${i})">இந்த பில் நீக்கு</button>
+        </div>`;
+    });
+}
+
+function deleteBill(i) {
+    let bills = JSON.parse(localStorage.getItem("savedBills")) || [];
+    bills.splice(i, 1);
+    localStorage.setItem("savedBills", JSON.stringify(bills));
+    location.reload();
+}
+
+function clearBills() {
+    localStorage.removeItem("savedBills");
+    location.reload();
+}
+
+loadBills();
+</script>
+
+</body>
+</html>

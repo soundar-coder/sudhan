@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>சுதன் மளிகை கடை</title>
+
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+
+<script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+}
+</script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 class="title">🍚 சுதன் மளிகை கடை</h1>
+
+    <button class="btn blue" onclick="window.location.href='saved.html'">
+        💾 சேமித்த பில்கள் பார்க்க
+    </button>
+
+    <!-- Customer -->
+    <div class="card">
+        <h3>வாடிக்கையாளர் பெயர்</h3>
+        <input id="custName" type="text" placeholder="வாடிக்கையாளர் பெயர்">
+    </div>
+
+    <!-- Add Product -->
+    <div class="card">
+        <h3>பொருள் சேர்க்க</h3>
+        <input id="pName" type="text" placeholder="பொருள் பெயர்">
+        <input id="pQty" type="number" placeholder="எண்ணிக்கை">
+        <input id="pPrice" type="number" placeholder="ஒரு பீஸ் விலை (₹)">
+        <button onclick="addProduct()" class="btn blue">+ பொருள் சேர்க்க</button>
+    </div>
+
+    <!-- Product List -->
+    <div class="card">
+        <h3>பொருட்களின் பட்டியல்</h3>
+        <table id="productList"></table>
+
+        <div class="summary">மொத்தம்: ₹ <span id="total">0</span></div>
+
+        <input id="paidAmount" type="number" placeholder="கொடுத்த தொகை (₹)" onkeyup="updateBalance()">
+
+        <div class="summary green">பாக்கி: ₹ <span id="balance">0</span></div>
+
+        <button onclick="saveBill()" class="btn green">பில் சேமிக்க</button>
+        <button onclick="clearAll()" class="btn red">அனைத்தையும் நீக்கு</button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
